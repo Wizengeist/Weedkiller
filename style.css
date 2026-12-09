@@ -79,6 +79,24 @@
 .boss-shears{right:-30px;top:73px;width:82px;height:13px;background:#d7bd98;box-shadow:0 48px #d7bd98;clip-path:polygon(0 40%,100% 0,94% 100%,0 60%);transform:rotate(-24deg)}
 .enemy.boss .enemy-roots{background:#313f3a}
 
+/* Denser 32-bit character artwork: layered highlights, armor texture and scarred edges */
+.player-sprite .sprite-hair{box-shadow:inset -8px 0 #9a4969,18px 8px 0 -13px #ff9bb2,4px 15px 0 -2px #b95478!important}
+.player-sprite .sprite-face{box-shadow:inset -5px 0 #b97978,7px 8px 0 -5px #ffd09b,inset 0 18px #d99887!important}
+.player-sprite .sprite-body{box-shadow:inset 10px 0 #654278,inset -9px 0 #332441,0 15px 0 -11px #a74f70,19px 19px 0 -16px #c16a8d!important}
+.player-sprite .sprite-cloak{box-shadow:inset 12px 0 #3e2a4c,inset -12px 0 #1d1429,0 26px 0 -20px #7a3e66!important}
+.player-sprite .sprite-blade{box-shadow:8px 0 #b7a178,14px 3px 0 -10px #fff1ad!important}
+.hero-silhouette i{box-shadow:inset -18px -10px #5f2d58,24px 22px 0 -18px #ff99b1}
+.hero-silhouette b{box-shadow:inset -12px 0 #604172,8px 12px 0 -8px #8a5883}
+.hero-silhouette em{box-shadow:inset -10px 0 #2a1d38,10px 16px 0 -10px #4a3158}
+.hero-silhouette span{box-shadow:11px 0 #a99a70,18px 4px 0 -12px #fff1ad}
+.enemy-area .enemy .enemy-head{overflow:visible}
+.enemy-area .enemy.hound .enemy-head:before,.enemy-area .enemy.wolf .enemy-head:before,.enemy-area .enemy.boss .enemy-head:before{content:"";position:absolute;left:10px;top:8px;width:19px;height:6px;background:rgba(255,224,185,.22);box-shadow:19px 14px 0 -2px rgba(25,14,27,.24)}
+.enemy-area .enemy.hound .enemy-body:after,.enemy-area .enemy.wolf .enemy-body:after,.enemy-area .enemy.soldier .enemy-body:after,.enemy-area .enemy.boss .enemy-body:after{content:"";position:absolute;left:14px;top:18px;width:58px;height:7px;background:rgba(255,220,184,.10);box-shadow:0 17px 0 rgba(24,13,24,.12),18px 34px 0 -2px rgba(255,220,184,.07)}
+.enemy-area .enemy.bloom .enemy-head:after{content:"";position:absolute;left:12px;top:10px;width:13px;height:13px;background:#f5a2bd;box-shadow:34px 8px 0 -4px #ffb4c9,16px 42px 0 -5px #9d456c}
+.enemy-area .enemy.soldier .enemy-head:before{content:"";position:absolute;left:10px;top:12px;width:50px;height:5px;background:#b9b2bc;box-shadow:0 9px 0 -2px #56525d}
+.enemy-area .enemy.boss{filter:drop-shadow(12px 15px 0 rgba(8,5,12,.48)) drop-shadow(0 0 14px rgba(234,149,113,.12))}
+.enemy-area .boss-crown:after{content:"";position:absolute;left:38px;top:-8px;width:11px;height:23px;background:#dfad74;box-shadow:-25px 12px 0 -4px #9c704e,50px 12px 0 -4px #9c704e}
+
 /* Pixel contour cleanup and state legibility */
 .player-sprite .sprite-hair,.player-sprite .sprite-face,.player-sprite .sprite-body,.player-sprite .sprite-cloak{outline:2px solid rgba(16,10,24,.28);outline-offset:-2px}
 .player-sprite::after{content:"";position:absolute;left:44px;top:31px;width:5px;height:5px;background:#3d2945;box-shadow:22px 0 #3d2945,11px 31px #b97978;z-index:8;pointer-events:none}
