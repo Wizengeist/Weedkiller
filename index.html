@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#130e1d" />
+  <title>WEEDKILLER — The Briarbound</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weedkiller home"><span class="brand-mark">✳</span><span>WEEDKILLER</span><span class="brand-sub">// THE BRIARBOUND</span></a>
+      <div class="top-meta"><span class="run-label">THE LAST WILDING</span><span class="sep">/</span><span id="act-label">ACT I · THE GREENING</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">♫ <span id="sound-state">ON</span></button>
+    </header>
+
+    <section id="title-screen" class="title-screen">
+      <div class="title-art" aria-hidden="true">
+        <div class="moon"></div><div class="distant-hills"></div><div class="ruin ruin-a"></div><div class="ruin ruin-b"></div>
+        <div class="wildflower flower-a">✳</div><div class="wildflower flower-b">✳</div><div class="wildflower flower-c">✳</div>
+        <div class="hero-silhouette"><i></i><b></b><em></em><span></span></div>
+        <div class="blade-field"></div>
+      </div>
+      <div class="title-copy"><p class="eyebrow"><span class="tiny-star">✳</span> A DECKBUILDING REBELLION</p>
+        <h1>THE<br><span>BRIAR</span>BOUND</h1>
+        <p class="title-deck">A world choked in iron. One wild heart<br>fights back, bloom by bloody bloom.</p>
+        <button id="start-run" class="primary-button">BEGIN THE WILDING <span>↗</span></button>
+        <p class="tiny-note">A strange little tale of thorns, teeth & becoming.</p>
+      </div>
+      <div class="title-footer"><span>AN UNWILDING TALE</span><span>01 — 03</span></div>
+    </section>
+
+    <section id="game-screen" class="game-screen hidden">
+      <div class="runbar">
+        <div class="run-stat"><span class="stat-icon hp-icon">♥</span><div><small>VITALITY</small><strong id="hp-text">70 / 70</strong></div><div class="mini-meter"><i id="hp-meter"></i></div></div>
+        <div class="run-stat"><span class="stat-icon coin-icon">✦</span><div><small>SCRAP</small><strong id="gold-text">35</strong></div></div>
+        <div class="run-stat"><span class="stat-icon">⌁</span><div><small>FLOOR</small><strong id="floor-text">01 / 09</strong></div></div>
+        <button id="map-button" class="map-button">⟵ <span>THE PATH</span></button>
+      </div>
+      <div id="battle-view" class="battle-view">
+        <div class="battle-topline"><span id="encounter-label">WILDING GROUND · 01</span><span id="turn-label">YOUR TURN <b>01</b></span></div>
+        <div class="battlefield" id="battlefield">
+          <div class="battle-sky"><div class="sun-orb"></div><div class="skyline"></div><div class="field-back"></div></div>
+          <div class="fight-vines vine-left"></div><div class="fight-vines vine-right"></div>
+          <div id="enemy-area" class="enemy-area"></div>
+          <div class="combat-log" id="combat-log">The thicket stirs. Something is watching.</div>
+          <div class="player-stage"><div class="player-glow"></div><div class="player-sprite" aria-label="The Wilding"><div class="sprite-hair"></div><div class="sprite-face"></div><div class="sprite-body"></div><div class="sprite-cloak"></div><div class="sprite-blade"></div></div><div class="player-plinth"></div><div class="player-name">THE WILDING</div><div id="block-badge" class="block-badge hidden">◈ 0</div></div>
+        </div>
+        <div class="intent-strip"><span class="intent-pin">✦</span><span id="intent-text">What the briars whisper...</span></div>
+        <div class="hand-header"><span>YOUR HAND <b id="hand-count">5</b></span><span class="energy-wrap"><span id="energy-pips"></span><b id="energy-text">3 / 3</b> <small>WILD</small></span></div>
+        <div id="hand" class="hand"></div>
+        <div class="battle-controls"><div class="draw-info">DRAW PILE <b id="draw-count">0</b><span>·</span> DISCARD <b id="discard-count">0</b></div><button id="end-turn" class="end-turn">END TURN <span>→</span></button></div>
+      </div>
+      <div id="map-view" class="map-view hidden"></div>
+      <div id="overlay" class="overlay hidden"></div>
+      <footer class="game-footer"><span>✳ KEEP GROWING WILD</span><span id="relic-display">NO RELICS YET</span><span>WEEDKILLER · 32-BIT REVERIE</span></footer>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
