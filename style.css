@@ -33,3 +33,22 @@
 .boss-crown{left:42px;top:-2px;width:100px;height:48px;background:#c68a5d;clip-path:polygon(0 100%,9% 18%,29% 70%,50% 0,71% 70%,91% 18%,100% 100%)}
 .boss-shears{right:-30px;top:73px;width:82px;height:13px;background:#d7bd98;box-shadow:0 48px #d7bd98;clip-path:polygon(0 40%,100% 0,94% 100%,0 60%);transform:rotate(-24deg)}
 .enemy.boss .enemy-roots{background:#313f3a}
+
+/* Combat motion: short, stepped attacks and recoil */
+.player-sprite.player-attacking{animation:player-lunge 480ms steps(5,end)}
+.player-sprite.player-hit{animation:player-hit 420ms steps(4,end)}
+.enemy.enemy-attacking{animation:enemy-lunge 520ms steps(5,end)}
+.enemy.enemy-hit{animation:enemy-hit 420ms steps(4,end);filter:brightness(1.8) drop-shadow(0 8px 12px #ffb0b099)}
+.sprite-blade,.soldier-sword,.boss-shears,.hound-fangs,.wolf-fangs{transform-origin:center bottom}
+.player-sprite.player-attacking .sprite-blade{animation:blade-swing 440ms steps(4,end)}
+.player-sprite.player-hit .sprite-cloak{animation:cloak-flinch 420ms steps(3,end)}
+.enemy.enemy-attacking .enemy-head,.enemy.enemy-attacking .enemy-body{animation:enemy-strike-part 480ms steps(4,end)}
+@keyframes player-lunge{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(12px) rotate(3deg)}55%{transform:translateX(22px) rotate(-2deg)}75%{transform:translateX(6px)}}
+@keyframes blade-swing{0%{transform:rotate(-4deg)}35%{transform:rotate(-28deg) translate(4px,-8px)}70%{transform:rotate(18deg) translate(14px,-2px)}100%{transform:rotate(-4deg)}}
+@keyframes player-hit{0%,100%{transform:translateX(0);filter:none}20%,60%{transform:translateX(-9px);filter:brightness(1.6)}}
+@keyframes cloak-flinch{50%{transform:skewX(-8deg)}}
+@keyframes enemy-lunge{0%,100%{transform:translateX(0)}30%{transform:translateX(-18px) scale(1.03)}55%{transform:translateX(-28px) scale(.98)}75%{transform:translateX(-8px)}}
+@keyframes enemy-hit{0%,100%{transform:translateX(0);filter:none}25%,75%{transform:translateX(10px);filter:brightness(1.9)}}
+@keyframes enemy-strike-part{35%{transform:translateX(-10px) rotate(-4deg)}70%{transform:translateX(-18px) rotate(3deg)}}
+.enemy-area .enemy.enemy-attacking{animation:enemy-lunge 520ms steps(5,end)}
+.enemy-area .enemy.enemy-hit{animation:enemy-hit 420ms steps(4,end)}
