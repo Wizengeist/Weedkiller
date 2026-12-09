@@ -57,7 +57,16 @@
   }
   function selectNode(f,c){S.floor=f;S.node={f,c,type:FLOOR_TYPES[f][c]};if(S.relics.some(r=>r.id==='locket')&&f>0){S.hp=Math.min(S.maxHp,S.hp+3);}
     if(S.node.type==='event')return showEvent();if(S.node.type==='rest')return showRest();startBattle(S.node.type==='elite'?'elite':S.node.type==='boss'?'boss':'normal');}
-  function enemyMarkup(e){return `<div class="enemy-widget"><div class="enemy-name">${e.name}</div><div class="enemy-hp"><i style="width:${e.hp/e.maxHp*100}%"></i></div><div class="enemy-intent">${e.intent==='attack'?`⚔ ${e.nextDamage} DAMAGE` :e.intent==='guard'?'◈ GAINING 5 BLOCK':'✦ GATHERING STRENGTH'}</div>${e.block?`<div class="enemy-shield">◈ ${e.block} BLOCK</div>`:''}</div><div class="enemy ${e.kind}"><div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div></div>`;}
+  function enemyMarkup(e){
+    const spriteParts={
+      hound:`<div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div><div class="enemy-extra hound-tail"></div><div class="enemy-extra hound-fangs"></div>`,
+      bloom:`<div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div><div class="enemy-extra bloom-petals"></div><div class="enemy-extra bloom-leaf"></div>`,
+      soldier:`<div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div><div class="enemy-extra soldier-helm"></div><div class="enemy-extra soldier-sword"></div>`,
+      wolf:`<div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div><div class="enemy-extra wolf-tail"></div><div class="enemy-extra wolf-fangs"></div>`,
+      boss:`<div class="enemy-spikes"></div><div class="enemy-head"></div><div class="enemy-eye"></div><div class="enemy-body"></div><div class="enemy-roots"></div><div class="enemy-extra boss-crown"></div><div class="enemy-extra boss-shears"></div>`
+    };
+    return `<div class="enemy-widget"><div class="enemy-name">${e.name}</div><div class="enemy-hp"><i style="width:${e.hp/e.maxHp*100}%"></i></div><div class="enemy-intent">${e.intent==='attack'?`⚔ ${e.nextDamage} DAMAGE` :e.intent==='guard'?'◈ GAINING 5 BLOCK':'✦ GATHERING STRENGTH'}</div>${e.block?`<div class="enemy-shield">◈ ${e.block} BLOCK</div>`:''}</div><div class="enemy ${e.kind}" role="img" aria-label="${e.name}">${spriteParts[e.kind]||spriteParts.hound}</div>`;
+  }
   function startBattle(difficulty){
     const base= difficulty==='boss'?ENEMIES[4]:ENEMIES[rand(4)];const scale=difficulty==='elite'?1.5:1;
     S.enemy={...base,hp:Math.round(base.hp*scale),maxHp:Math.round(base.hp*scale),block:0,weak:0,intent:'attack',nextDamage:Math.round(base.attack*scale),difficulty};
